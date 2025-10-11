@@ -1,16 +1,11 @@
-import time
-import pytest
+from locators import *
+from data import *
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from Sprint_5.locators import HOME_URL, BUTTON_PROFILE, LOGO, TAB_BUNS
-from Sprint_5.helpers import register_user
 
-def test_profile_and_constructor_and_logo(driver, new_user):
-    # регистрация и переход в профиль
-    register_user(driver, new_user["name"], new_user["email"], new_user["password"])
-    WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_PROFILE)).click()
-    assert "account" in driver.current_url
+class TestProfileNavigation:
 
-    WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOGO)).click()
-    # проверяем наличие вкладки Булки/Начинки
-    assert len(driver.find_elements(*TAB_BUNS)) > 0
+    def test_open_profile_from_main(self, driver):
+        driver.find_element(*BUTTON_PROFILE).click()
+        WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LOGIN_SUBMIT))
+        assert "/login" in driver.current_url

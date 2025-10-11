@@ -31,6 +31,7 @@ LOGO = (By.CSS_SELECTOR, "a[aria-label='Stellar Burgers']")
 TAB_BUNS = (By.XPATH, "//span[contains(text(),'Булки')]")
 TAB_SAUCES = (By.XPATH, "//span[contains(text(),'Соусы')]")
 TAB_FILLINGS = (By.XPATH, "//span[contains(text(),'Начинки')]")
+ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_tab_type_current')]")
 # кнопка перехода в конструктор
 BUTTON_CONSTRUCTOR = (By.XPATH, "//p[contains(., 'Конструктор')]")
 

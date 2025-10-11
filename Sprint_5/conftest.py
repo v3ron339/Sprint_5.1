@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from Sprint_5.data import BASE_URL
 
 @pytest.fixture
 def driver():
@@ -9,10 +10,6 @@ def driver():
     """
     driver = webdriver.Chrome()
     driver.maximize_window()
-    driver.get("https://stellarburgers.nomoreparties.site/")
+    driver.get(BASE_URL)
     yield driver
     driver.quit()
-
-stellarburgers.nomoreparties.site (https://stellarburgers.nomoreparties.site/)
-Stellar Burgers
-Web site created using create-react-app
